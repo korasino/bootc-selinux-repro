@@ -1,0 +1,14 @@
+[customizations.installer.kickstart]
+contents = """
+text --non-interactive
+lang en_US.UTF-8
+keyboard us
+timezone UTC
+zerombr
+clearpart --all --initlabel --disklabel=gpt
+autopart --noswap --type=btrfs
+network --bootproto=dhcp --device=link --activate --onboot=on
+group --name=core --gid=1000
+user --name=core --password='core' --plaintext --uid=1000 --gid=1000 --groups=wheel --shell=/usr/bin/bash --homedir=/var/home/core
+reboot --eject
+"""

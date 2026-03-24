@@ -1,0 +1,14 @@
+[Unit]
+Description=Bound image SELinux repro (Mosquitto)
+
+[Container]
+ContainerName=repro-mosquitto
+Image=docker.io/library/eclipse-mosquitto:2
+Pull=never
+GlobalArgs=--storage-opt=additionalimagestore=/usr/lib/bootc/storage
+
+[Service]
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
